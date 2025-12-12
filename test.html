@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Na.So Metro — All-in-one</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================= GLOBAL ================= */
+:root{--blue:#0033a0;--soft:#f7f7f4;--muted:#ddd}
+*{box-sizing:border-box;pointer-events:auto;}
+body{
+  margin:0;
+  font-family:'Montserrat',sans-serif;
+  background:var(--soft);
+  color:#222;
+  scroll-behavior:smooth;
+}
+/* hide scrollbar shift when sidebar opens on small screens */
+html,body{height:100%}
+
+/* ================ NAVBAR DESKTOP ================ */
+.navbar-desktop{
+    height:70px;
+    background:#ffffffcc;
+    backdrop-filter:blur(5px);
+    
+    top:0; left:0; right:0;
+    position:relative;
+    z-index:9999 !important;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+    font-weight:700;
+}
+.nav-left{
+    font-size:22px;
+    font-weight:900;
+    color:#0b56ff
+}
+.nav-menu a{
+    margin-left:22px;
+    color:#333;
+    font-size:15px;
+    text-decoration:none
+}
+.nav-actions{
+    display:flex;
+    gap:12px;
+    align-items:center
+}
+
+/* ================ NAVBAR MOBILE ================ */
+.navbar-mobile{
+    display:none;
+    height:60px;
+    background:#ffffffcc;
+    backdrop-filter:blur(5px);
+    
+    top:0; left:0; right:0;
+    position:relative;
+    z-index:9999 !important;
+
+    justify-content:space-between;
+    align-items:center;
+    padding:0 16px;
+}
+.hamburger{
+    font-size:28px;
+    cursor:pointer;
+    font-weight:bold
+}
+.navbar-mobile .logo{
+    font-size:18px;
+    font-weight:800;
+    color:#0b56ff
+}
+.navbar-mobile .cart-icon{
+    font-size:22px;
+    cursor:pointer
+}
+
+/* ================ SIDEBAR ================ */
+.sidebar{
+    position:fixed;
+    left:-100%;
+    top:0;
+    width:70%;
+    max-width:320px;
+    height:100%;
+    background:#6b4f3a;
+    color:#fff;
+    padding:80px 20px;
+    transition:left .32s ease;
+    z-index:2000;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    font-size:18px;
+    margin:14px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    padding-bottom:8px;
+    text-decoration:none
+}
+.overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:1900;pointer-events:none !important;
+}
+
+/* ================ HERO ================ */
+.hero{
+    height:520px;
+    background:url('mieyamin.png') center/cover no-repeat;
+    display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px;position:relative;
+    z-index:1;
+}
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;background:rgba(0,0,0,.45); 
+    z-index:1;
+    pointer-events:none;
+}
+.hero-content{
+    position:relative;
+    z-index:2;
+    margin-top:70px
+}
+.hero-top-text{
+    font-family:'Playfair Display',serif;
+    letter-spacing:3px;
+    font-size:16px;
+    margin-bottom:10px
+}
+.hero-title{
+    font-size:64px;
+    font-weight:900;
+    letter-spacing:6px;
+    margin:10px 0
+}
+.btn-hero{
+    display:inline-block;
+    padding:12px 24px;
+    border-radius:28px;
+    background:#fff;
+    color:var(--blue);
+    font-weight:800;
+    text-decoration:none
+}
+
+/* ================ HOURS ================ */
+.hours{
+    padding:70px 20px;
+    text-align:center
+}
+.hours-symbol{
+    font-size:26px;
+    margin-bottom:10px
+}
+h3{
+    font-family:'Playfair Display',serif;
+    letter-spacing:2px;
+    font-size:22px;
+    margin-bottom:20px
+}
+.hours-time{
+    font-size:34px;
+    font-weight:900;
+    margin-bottom:5px
+}
+.halal-line{
+    display:inline-block;
+    margin-top:10px;
+    margin-bottom:15px;
+    font-size:28px;
+    font-weight:800
+}
+.halal-line span{
+    color:red;
+    font-size:32px;
+    margin-right:6px
+}
+.closed{
+    font-size:18px;
+    font-weight:800;
+    margin-top:6px
+}
+
+/* ================ STATIC MENU CARDS ================ */
+.menu-section{
+    max-width:1200px;
+    margin:30px auto;
+    padding:0 20px 40px
+}
+.menu-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap
+}
+.menu-title{
+    font-family:'Playfair Display',serif;
+    font-size:32px;
+    color:#174bff
+}
+.btn-menu{
+    background:#0b56ff;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:28px;
+    font-weight:700;
+    text-decoration: none;
+}
+
+/* cards */
+.menu-cards{
+    margin-top:28px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+.card{
+    background:#fff;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+    position:relative
+}
+.card-image{
+    height:220px;
+    background-size:cover;
+    background-position:center
+}
+.card-label{
+    position:absolute;
+    left:16px;
+    bottom:16px;
+    background:#fff;
+    padding:8px 12px;
+    border-radius:12px;
+    font-weight:800;
+    color:#0b56ff
+}
+
+/* ================ DYNAMIC MENU ================ */
+.section{
+    padding:22px
+}
+.category-title{
+    font-size:20px;
+    font-weight:800;
+    margin:20px 0;
+    color:var(--blue)
+}
+.menu-grid{
+    display:grid;
+    grid-template-columns:70px 1fr auto auto;
+    gap:12px;
+    background:#fff;
+    padding:12px;
+    border-radius:12px;
+    margin-bottom:12px;
+    align-items:center
+}
+.menu-img{
+    width:70px;
+    height:70px;
+    border-radius:10px;
+    object-fit:cover;
+    background:var(--muted)
+}
+.add-btn{
+    background:var(--blue);
+    color:#fff;
+    border:none;
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer
+}
+
+/* ================ CHECKOUT PANEL ================ */
+#checkoutPanel{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#fff;
+    padding:18px;
+    border-radius:14px 14px 0 0;
+    box-shadow:0 -6px 20px rgba(0,0,0,.16);
+    display:none;
+    z-index:2100
+}
+.input-field{width:100%;
+    padding:12px;
+    margin:6px 0;
+    border-radius:8px;
+    border:1px solid #ccc
+}
+.checkout-submit{width:100%;
+    background:var(--blue);
+    color:#fff;
+    padding:12px;
+    border-radius:10px;
+    font-weight:800;
+    margin-top:10px;
+    border:none;
+    cursor:pointer
+}
+
+/* MENU STYLE LIKE IMAGE */
+
+.menu-row {
+    display:grid;
+    grid-template-columns:40px 1fr auto;
+    align-items:center;
+    background:#fff;
+    padding:10px 14px;
+    border-radius:10px;
+    margin-bottom:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,.05);
+}
+
+.menu-row .plus-btn {
+    width:34px; height:34px;
+    border-radius:50%;
+    border:none;
+    background:#0033a0;
+    color:#fff;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.menu-row .name {
+    font-weight:600;
+}
+
+.menu-row .price {
+    font-weight:700;
+    color:#0033a0;
+}
+
+
+/* ================ ADMIN PANEL ================ */
+.admin-panel{
+    padding:18px
+}
+.order-item{
+    background:#fff;padding:14px;border-radius:10px;margin-bottom:12px
+}
+
+/* ================ ABOUT / FOOTER ================ */
+.goodbye-section{
+    background:#f7f7f4;
+    padding:80px 20px;
+    text-align:center;
+}
+
+.goodbye-title{
+    font-size:48px;
+    font-weight:900;
+    color:#1e40af;
+    letter-spacing:3px;
+    margin-bottom:30px;
+}
+
+.goodbye-block{
+    margin-bottom:25px;
+    text-align:center;
+}
+
+.goodbye-block h4{
+    font-size:14px;
+    font-weight:800;
+    color:#1e40af;
+    letter-spacing:2px;
+    margin-bottom:8px;
+}
+
+.goodbye-block p{
+    font-size:16px;
+    color:#333;
+    margin:4px 0;
+}
+.food-footer{background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover;height:320px;display:flex;align-items:center;justify-content:center;color:#fff}
+
+/* ================ RESPONSIVE ================ */
+@media(max-width:1000px){
+  .menu-cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .navbar-desktop{display:none}
+  .navbar-mobile{display:flex}
+  .menu-cards{grid-template-columns:1fr}
+  .hero-title{font-size:44px}
+  .hero{height:480px}
+  .sidebar{width:78%}
+}
+</style>
+</head>
+<body>
+
+<!-- OVERLAY for sidebar -->
+<div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+
+<!-- NAVBAR DESKTOP -->
+<header class="navbar-desktop">
+  <div class="nav-left">Na.So Metro</div>
+  <div class="nav-actions">
+    <nav class="nav-menu">
+      <a href="#home" onclick="scrollToSection('home')">Home</a>
+      <a href="#menuDynamic" onclick="scrollToSection('menuDynamic')">Menu</a>
+      <a href="#about" onclick="scrollToSection('about')">About</a>
+      <a href="#" onclick="openAdmin()">Admin</a>
+    </nav>
+
+    <!-- icon keranjang baru -->
+    <div id="openCheckoutDesktop" 
+         style="margin-left:14px;font-size:22px;cursor:pointer;">
+         🛒
+    </div>
+    
+  </div>
+</header>
+
+
+<!-- NAVBAR MOBILE -->
+<header class="navbar-mobile">
+    <div class="hamburger" onclick="toggleSidebar()">☰</div>
+    <div class="logo">Na.So Metro</div>
+
+  <!-- <div class="cart-icon" onclick="openCheckoutDesktop()">🛒</div> -->
+  <div class="cart-icon" onclick="openCheckout()">🛒</div>
+</header>
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar" aria-hidden="true">
+  <a href="#" onclick="navigateFromSidebar('home')">Home</a>
+  <a href="#menuDynamic" onclick="navigateFromSidebar('menuDynamic')">Menu</a>
+  <a href="#about" onclick="navigateFromSidebar('about')">About</a>
+  <a href="#" onclick="openAdminFromSidebar()">Admin</a>
+  <a href="#" onclick="closeSidebar()">Close</a>
+</div>
+
+<!-- HERO / HOME -->
+<section id="home" class="hero" style="position:relative;">
+  <div class="hero-content">
+    <div class="hero-top-text">BAKSO MALANG & MIE YAMIN NO.1 DI METRO</div>
+    <div class="hero-title">NA.SO METRO</div>
+    <a class="btn-hero" href="#menuDynamic" onclick="scrollToSection('menuDynamic')">Dine with us</a>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours">
+  <div class="hours-symbol">✻</div>
+  <h3>HOURS</h3>
+  <div class="hours-time">08:00 — 22:00</div>
+  <div class="halal-line"><span>100</span> HALAL</div>
+  <div class="closed">LIBUR SETIAP HARI SENIN</div>
+</section>
+
+<!-- STATIC MENU CARDS -->
+<section class="menu-section">
+  <div class="menu-header">
+    <div class="menu-title">IT'S TIME TO EAT</div>
+    <a class="btn-menu" href="#menuDynamic" onclick="scrollToSection('menuDynamic')">View full menu</a>
+  </div>
+
+  <div class="menu-cards">
+    <div class="card">
+      <div class="card-image" style="background-image:url('IMG-BAKSO.jpg')"></div>
+      <div class="card-label">BAKSO</div>
+    </div>
+    <div class="card">
+      <div class="card-image" style="background-image:url('IMG-MIE.jpg')"></div>
+      <div class="card-label">MIE</div>
+    </div>
+    <div class="card">
+      <div class="card-image" style="background-image:url('IMG-NASI.jpg')"></div>
+      <div class="card-label">NASI</div>
+    </div>
+  </div>
+</section>
+
+<!-- DYNAMIC FULL MENU -->
+<section id="menuDynamic" class="section">
+  <h2 style="text-align:center;color:var(--blue);font-weight:900;margin-bottom:18px">FULL MENU</h2>
+  <div id="menuContainer"></div>
+</section>
+
+<!-- CHECKOUT PANEL (hidden until open) -->
+<div id="checkoutPanel">
+  <div style="font-weight:800;font-size:20px;margin-bottom:8px">Checkout</div>
+  <input id="custName" class="input-field" placeholder="Nama pelanggan">
+  <input id="custPhone" class="input-field" placeholder="No HP (opsional)">
+  <input id="custTable" class="input-field" placeholder="Nomor Meja / Takeaway">
+  <textarea id="custNote" class="input-field" placeholder="Catatan"></textarea>
+  <div id="summary" style="padding:10px;font-size:15px"></div>
+  <button id="submitOrder" class="checkout-submit">Kirim Pesanan</button>
+</div>
+
+<!-- ADMIN PAGE (rendered via function showAdmin) -->
+<div id="adminModal" style="display:none;position:fixed;inset:10% 6% auto 6%;background:#fff;padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:2200;max-height:80%;overflow:auto;">
+  <h3 style="margin-top:0">ADMIN PANEL</h3>
+  <div id="adminLoginBox">
+    <input id="admPass" class="input-field" placeholder="Password Admin">
+    <button class="checkout-submit" onclick="adminLogin()">Login</button>
+  </div>
+
+  <div id="admin-panel" style="display:none;margin-top:12px;">
+    <h4>Semua Pesanan:</h4>
+    <div id="orderList"></div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button onclick="closeAdmin()" class="checkout-submit" style="background:#aaa">Tutup</button>
+      <button onclick="clearAllOrders()" class="checkout-submit" style="background:#e3342f">Hapus Semua</button>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT / GOODBYE -->
+<section id="about" class="goodbye-section">
+  <div class="goodbye-title">SEE YOU SOON</div>
+  <div style="max-width:900px;margin:12px auto;text-align:left">
+    <div class="goodbye-block">
+      <h4>VISIT US</h4>
+      <p>Alamat Jl. Utama No.88, Iringmulyo, Kec. Metro Tim., Kota Metro, Lampung 34124</p>
+    </div>
+    <div class="goodbye-block">
+      <h4>CALL US FOR DELIVERIES & RESERVATIONS</h4>
+      <p>0851-6888-3392</p>
+    </div>
+    <div class="goodbye-block">
+      <h4>FOLLOW US</h4>
+      <p>@na.so.metro</p>
+    </div>
+  </div>
+</section>
+
+<div class="food-footer">
+  <h2 style="text-align:center">TERIMA <br>KASIH</h2>
+</div>
+
+<script>
+/* ================= APP DATA ================= */
+const MENU = [
+ {cat:'BAKSO',name:'Bakso Malang Na.So',price:19000,img:''},
+ {cat:'BAKSO',name:'Bakso Komplit Na.So',price:26000,img:''},
+ {cat:'BAKSO',name:'Bakso Malang Bakungan Na.So',price:24000,img:''},
+ {cat:'MIE',name:'Mie Yamin Manis',price:17000,img:''},
+ {cat:'MIE',name:'Mie Yamin Gurih',price:17000,img:''},
+ {cat:'MIE',name:'Mie Yamin Pedas (Chili Oil)',price:17000,img:''},
+ {cat:'MIE',name:'Kwetiau Goreng',price:18000,img:''},
+ {cat:'MIE',name:'Indomie Geprek',price:17000,img:''},
+ {cat:'MIE',name:'Indomie Goreng',price:10000,img:''},
+ {cat:'NASI',name:'Nasi Geprek',price:16000,img:''},
+ {cat:'COFFEE',name:'Kopi Na.So',price:16000,img:''},
+ {cat:'COFFEE',name:'Americano',price:15000,img:''},
+ {cat:'NON COFFEE',name:'Matcha Latte',price:18000,img:''},
+ {cat:'NON COFFEE',name:'Taro Latte',price:15000,img:''},
+ {cat:'NON COFFEE',name:'Strawberry Susu',price:13000,img:''},
+ {cat:'TEA',name:'Thai Tea',price:13000,img:''},
+ {cat:'TEA',name:'Lychee Tea',price:13000,img:''},
+ {cat:'TEA',name:'Lemon Tea',price:11000,img:''},
+ {cat:'TEA',name:'Ice Tea',price:5000,img:''},
+ {cat:'ALA CARTE',name:'French Fries',price:13000,img:''},
+ {cat:'ALA CARTE',name:'Bakso Tahu',price:4000,img:''},
+ {cat:'ALA CARTE',name:'Pangsit Gulung',price:4000,img:''},
+ {cat:'ALA CARTE',name:'Bakwan Pangsit',price:3000,img:''},
+ {cat:'ALA CARTE',name:'Siomay Goreng',price:3000,img:''},
+ {cat:'ALA CARTE',name:'Pangsit Lipat',price:3000,img:''},
+ {cat:'ALA CARTE',name:'Ekstra Chili Oil',price:3000,img:''},
+ {cat:'ALA CARTE',name:'Nasi Putih',price:5000,img:''},
+ {cat:'ALA CARTE',name:'Piscok',price:13000,img:''},
+];
+
+/* CART storage in-memory until order submitted */
+let CART = {};
+
+/* ================ RENDER MENU ================ */
+const menuContainer = document.getElementById('menuContainer');
+
+function renderMenu(){
+    menuContainer.innerHTML = '';
+
+    let lastCat = '';
+
+    MENU.forEach(item => {
+
+        // tampilkan kategori jika berubah
+        if(lastCat !== item.cat){
+            lastCat = item.cat;
+
+            menuContainer.innerHTML += `
+                <div class="category-title">${item.cat}</div>
+            `;
+        }
+
+        menuContainer.innerHTML += `
+            <div class="menu-row">
+                <button class="plus-btn"
+                        onclick='addCart("${escapeJS(item.name)}",${item.price})'>
+                        +
+                </button>
+
+                <div class="name">${item.name}</div>
+
+                <div class="price">Rp${item.price.toLocaleString('id-ID')}</div>
+            </div>
+        `;
+    });
+}
+
+renderMenu();
+
+/* helper for safe string in onclick */
+function escapeJS(s){ return s.replace(/"/g,'&quot;').replace(/'/g,"&#39;"); }
+
+/* ================ CART ACTIONS ================ */
+function addCart(name, price){
+  if(!CART[name]) CART[name] = {price:price, qty:0};
+  CART[name].qty++;
+  toast(`${name} ditambahkan ke keranjang`);
+}
+
+/* simple toast */
+function toast(msg){
+  const t = document.createElement('div');
+  t.textContent = msg;
+  Object.assign(t.style,{position:'fixed',bottom:'24px',left:'50%',transform:'translateX(-50%)',background:'#111',color:'#fff',padding:'10px 14px',borderRadius:'8px',zIndex:2500,opacity:0,transition:'opacity .2s'});
+  document.body.appendChild(t);
+  requestAnimationFrame(()=>t.style.opacity=1);
+  setTimeout(()=>{t.style.opacity=0;setTimeout(()=>t.remove(),300)},1600);
+}
+
+/* ================ SIDEBAR ================ */
+function toggleSidebar(){
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('overlay');
+  if(sb.style.left === '0%'){
+    sb.style.left = '-100%';
+    ov.style.display = 'none';
+  }else{
+    sb.style.left = '0%';
+    ov.style.display = 'block';
+  }
+}
+function closeSidebar(){ document.getElementById('sidebar').style.left='-100%'; document.getElementById('overlay').style.display='none'; }
+function navigateFromSidebar(id){ closeSidebar(); document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+function openAdminFromSidebar(){ closeSidebar(); openAdmin(); }
+
+/* ================ CHECKOUT (OPEN/CLOSE) ================ */
+function openCheckout(){
+  // build summary
+  let html = '', total = 0;
+  const keys = Object.keys(CART);
+  if(keys.length===0){
+    html = '<i>Keranjang kosong</i>';
+  } else {
+    keys.forEach(k=>{
+      const p = CART[k].qty * CART[k].price;
+      total += p;
+      html += `${k} x ${CART[k].qty} — <b>Rp${p.toLocaleString('id-ID')}</b><br>`;
+    });
+    html += `<hr><b>Total: Rp${total.toLocaleString('id-ID')}</b>`;
+  }
+  document.getElementById('summary').innerHTML = html;
+  document.getElementById('checkoutPanel').style.display = 'block';
+  // ensure overlay closed
+  closeSidebar();
+}
+function closeCheckout(){
+  document.getElementById('checkoutPanel').style.display = 'none';
+}
+document.getElementById('openCheckoutDesktop').addEventListener('click', openCheckout);
+
+
+/* expose openCheckout to mobile cart icon */
+function openCheckoutMobile(){ openCheckout(); }
+// used by mobile cart icon
+
+/* ================ SUBMIT ORDER (SAVES to localStorage) ================ */
+document.getElementById('submitOrder').addEventListener('click', ()=>{
+  const name = document.getElementById('custName').value || 'Pelanggan';
+  const phone = document.getElementById('custPhone').value || '';
+  const table = document.getElementById('custTable').value || '';
+  const note = document.getElementById('custNote').value || '';
+  const keys = Object.keys(CART);
+  if(keys.length===0){
+    alert('Keranjang masih kosong');
+    return;
+  }
+  const order = {name, phone, table, note, cart:CART, time:new Date().toLocaleString()};
+  const all = JSON.parse(localStorage.getItem('orders') || '[]');
+  all.push(order);
+  localStorage.setItem('orders', JSON.stringify(all));
+  toast('Pesanan terkirim!');
+  CART = {}; // clear cart
+  document.getElementById('checkoutPanel').style.display = 'none';
+  // clear form fields
+  document.getElementById('custName').value=''; document.getElementById('custPhone').value=''; document.getElementById('custTable').value=''; document.getElementById('custNote').value='';
+});
+
+/* ================ ADMIN (modal) ================ */
+function openAdmin(){
+  document.getElementById('adminModal').style.display = 'block';
+  document.getElementById('adminLoginBox').style.display = 'block';
+  document.getElementById('admin-panel').style.display = 'none';
+  document.getElementById('admPass').value = '';
+}
+function closeAdmin(){ document.getElementById('adminModal').style.display='none'; }
+
+function adminLogin(){
+  const pass = document.getElementById('admPass').value;
+  if(pass !== 'naso123'){
+    alert('Password salah!');
+    return;
+  }
+  document.getElementById('adminLoginBox').style.display = 'none';
+  document.getElementById('admin-panel').style.display = 'block';
+  loadOrders();
+}
+
+function loadOrders(){
+  const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+  let html = '';
+  if(orders.length === 0){
+    html = '<i>Belum ada transaksi</i>';
+  } else {
+    orders.forEach((o,i)=>{
+      html += `<div class="order-item">
+        <b>Waktu:</b> ${o.time}<br>
+        <b>Nama:</b> ${o.name} &nbsp; <small>${o.phone}</small><br>
+        <b>Meja:</b> ${o.table}<br>
+        <b>Catatan:</b> ${o.note || '-'}<br>
+        <b>Pesanan:</b><br>`;
+      for(const x in o.cart){
+        html += `- ${x} x ${o.cart[x].qty}<br>`;
+      }
+      html += `</div>`;
+    });
+  }
+  document.getElementById('orderList').innerHTML = html;
+}
+
+/* =======================
+   CLEAR ALL ORDERS
+======================= */
+function clearAllOrders(){
+  const ask = confirm('Hapus semua pesanan dari localStorage?');
+  if(!ask) return;
+
+  localStorage.removeItem('orders');
+  loadOrders();
+  toast('Semua pesanan dihapus');
+}
+
+/* =======================
+   UTILITIES
+======================= */
+function scrollToSection(id){
+  const el = document.getElementById(id);
+  if(el){
+    el.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+/* =======================
+   DOM READY: RESET SIDEBAR
+======================= */
+document.addEventListener('DOMContentLoaded', () => {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+
+  if(sidebar) sidebar.style.left = '-100%';
+  if(overlay) overlay.style.display = 'none';
+});
+</script>
+</body>
+</html>

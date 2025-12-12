@@ -1,0 +1,11 @@
+.hero {
+    height: 520px;
+    background-image: url('mieyamin.png'); /* Background diganti foto kamu */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
